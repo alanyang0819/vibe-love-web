@@ -15,6 +15,58 @@
     <p id="dashboard-greeting" class="lede">一起收藏我們的時光、里程碑，還有下一個相聚的片刻。</p>
   </header>
 
+  <section class="birthday-hero" id="birthday" aria-labelledby="birthday-heading">
+    <div class="birthday-stars" aria-hidden="true">
+      <span>✦</span><span>♥</span><span>✦</span><span>●</span><span>✦</span>
+    </div>
+    <div class="birthday-copy">
+      <p class="birthday-kicker">今天，是屬於妳的特別日子</p>
+      <h2 id="birthday-heading">生日快樂，<span data-birthday-name>小可愛寶貝老婆</span>！</h2>
+      <p class="birthday-date"><span aria-hidden="true">🎂</span> 2026年12月20日</p>
+    </div>
+    <div class="birthday-countdown" aria-label="距離生日開始">
+      <div><strong data-birthday-countdown="days">--</strong><span>天</span></div>
+      <div><strong data-birthday-countdown="hours">--</strong><span>時</span></div>
+      <div><strong data-birthday-countdown="minutes">--</strong><span>分</span></div>
+      <div><strong data-birthday-countdown="seconds">--</strong><span>秒</span></div>
+    </div>
+    <button class="birthday-button" type="button" data-open-birthday aria-haspopup="dialog">
+      打開生日卡片 <span aria-hidden="true">→</span>
+    </button>
+  </section>
+
+  <dialog class="birthday-dialog" data-birthday-dialog aria-labelledby="birthday-card-heading">
+    <div class="birthday-card">
+      <button class="dialog-close" type="button" data-close-birthday aria-label="關閉生日卡片">×</button>
+      <p class="birthday-kicker">HAPPY BIRTHDAY</p>
+      <h2 id="birthday-card-heading">給我最愛的妳</h2>
+      <div class="birthday-card-body">
+        <div class="birthday-cake" aria-hidden="true">
+          <span class="candle candle-one"></span>
+          <span class="candle candle-two"></span>
+          <span class="candle candle-three"></span>
+          <span class="cake-top"></span>
+          <span class="cake-body"></span>
+        </div>
+        <div class="birthday-message" data-birthday-letter>
+          <p>詠晴呀～生日快樂！！</p>
+          <p>這是我陪妳過的第一個生日，我想用這張卡片寫下我對妳的祝福與心意。</p>
+          <p>很開心能夠遇見妳，陪妳走過每一天，也都是我很珍惜的幸福。</p>
+          <p>希望新的一歲，妳能一直保持笑容，也別忘記遇到不開心的事時，我會陪著妳。</p>
+          <p>也請讓我繼續愛著妳、陪著妳，一起創造更多美好的回憶。</p>
+          <p>謝謝妳一直以來的陪伴，未來也請多多指教！</p>
+          <p>生日快樂，我最愛的小可愛寶貝老婆。</p>
+        </div>
+      </div>
+      <div class="birthday-card-footer">
+        <p class="birthday-signoff">永遠陪在妳身邊的我 ♡</p>
+        <button class="birthday-button birthday-celebrate" type="button" data-celebrate-birthday>
+          許願並灑下祝福
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <main class="dashboard-shell">
     <section class="glass-card customization-card" aria-labelledby="customization-heading">
       <div class="customization-heading">
@@ -45,6 +97,7 @@
       <p class="settings-status" data-settings-status role="status" aria-live="polite"></p>
     </section>
     <nav class="section-nav" aria-label="快速前往儀表板區塊">
+      <a href="#birthday">生日驚喜</a>
       <a href="#locations">所在地</a>
       <a href="#anniversary">紀念日</a>
       <a href="#surprise">小驚喜</a>

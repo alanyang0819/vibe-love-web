@@ -183,6 +183,81 @@ h2 { font-size: clamp(1.55rem, 4vw, 2.3rem); }
 .noscript { width: min(100% - 2rem, 76rem); margin: 1rem auto; color: #8c4f4e; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
+.birthday-hero {
+  position: relative;
+  isolation: isolate;
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.35rem, 4vw, 2.6rem);
+  color: #fffaf6;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 221, 169, .28), transparent 12rem),
+    linear-gradient(135deg, #9e6066 0%, #bd7e78 48%, #d59a84 100%);
+  box-shadow: 0 1.4rem 3.5rem rgba(126, 76, 75, .24);
+  text-align: center;
+}
+.birthday-hero::before,
+.birthday-hero::after {
+  position: absolute;
+  z-index: -1;
+  width: 18rem;
+  height: 18rem;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 50%;
+  content: "";
+}
+.birthday-hero::before { top: -11rem; left: -7rem; }
+.birthday-hero::after { right: -8rem; bottom: -13rem; }
+.birthday-stars { position: absolute; inset: 0; pointer-events: none; }
+.birthday-stars span { position: absolute; color: rgba(255, 236, 190, .78); font-size: 1rem; animation: birthday-twinkle 2.8s ease-in-out infinite alternate; }
+.birthday-stars span:nth-child(1) { top: 18%; left: 8%; }
+.birthday-stars span:nth-child(2) { top: 20%; right: 10%; font-size: 1.35rem; animation-delay: -.8s; }
+.birthday-stars span:nth-child(3) { bottom: 18%; left: 14%; animation-delay: -1.4s; }
+.birthday-stars span:nth-child(4) { right: 18%; bottom: 24%; font-size: .55rem; animation-delay: -.4s; }
+.birthday-stars span:nth-child(5) { top: 48%; right: 4%; animation-delay: -2s; }
+.birthday-kicker { margin: 0 0 .55rem; color: #ffe1d6; font-size: .76rem; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+.birthday-copy h2 { max-width: none; margin: 0 auto .5rem; color: #fff; font-size: clamp(2.25rem, 8vw, 5.2rem); line-height: 1; text-wrap: balance; }
+.birthday-copy h2 span { color: #fff1c7; }
+.birthday-date { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1rem, 2.5vw, 1.35rem); }
+.birthday-countdown { display: flex; justify-content: center; gap: .55rem; margin: 1.25rem auto 1.1rem; }
+.birthday-countdown div { min-width: 4.6rem; border: 1px solid rgba(255, 255, 255, .25); border-radius: 1rem; padding: .65rem .45rem; background: rgba(88, 48, 55, .18); backdrop-filter: blur(.5rem); }
+.birthday-countdown strong { display: block; font-size: clamp(1.45rem, 5vw, 2.25rem); font-variant-numeric: tabular-nums; line-height: 1; }
+.birthday-countdown span { display: block; margin-top: .35rem; color: #ffe9e2; font-size: .72rem; }
+.birthday-button { border: 1px solid rgba(255, 255, 255, .7); border-radius: 999px; padding: .82rem 1.25rem; color: #7d4d53; background: #fffaf3; box-shadow: 0 .7rem 1.5rem rgba(92, 48, 53, .16); font: inherit; font-weight: 900; cursor: pointer; transition: transform .2s ease, background .2s ease; }
+.birthday-button:hover { background: #fff1c7; transform: translateY(-2px); }
+.birthday-dialog { width: min(calc(100% - 1.5rem), 44rem); max-height: calc(100vh - 1.5rem); border: 0; border-radius: 2rem; padding: 0; color: var(--ink); background: transparent; }
+.birthday-dialog::backdrop { background: rgba(48, 38, 47, .65); backdrop-filter: blur(.5rem); }
+.birthday-card { position: relative; max-height: calc(100vh - 1.5rem); overflow-y: auto; overscroll-behavior: contain; border: 1px solid rgba(255, 255, 255, .7); border-radius: 2rem; padding: clamp(1.2rem, 4vw, 2.25rem); background: linear-gradient(145deg, #fffaf4, #f7dfd6); box-shadow: 0 1.5rem 4rem rgba(42, 28, 35, .35); text-align: left; }
+.dialog-close { position: absolute; z-index: 3; top: .75rem; right: .75rem; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; color: var(--rose-deep); background: rgba(168, 117, 120, .12); font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.birthday-card .birthday-kicker { color: var(--rose-deep); text-align: center; }
+.birthday-card h2 { margin: 0 2.25rem .25rem; color: var(--rose-deep); text-align: center; }
+.birthday-card-body { display: grid; align-items: start; gap: 1rem; margin-top: 1rem; }
+.birthday-cake { position: relative; width: 11rem; height: 8.2rem; margin: 0 auto; }
+.cake-top { position: absolute; bottom: 3.25rem; left: 1.15rem; width: 8.7rem; height: 2.15rem; border-radius: 50%; background: #fff1cf; box-shadow: inset 0 -.35rem 0 #e8b3a7; }
+.cake-body { position: absolute; bottom: .35rem; left: 1.15rem; width: 8.7rem; height: 3.35rem; border-radius: .25rem 0.25rem 1.6rem 1.6rem; background: repeating-linear-gradient(90deg, #dc9e90 0 1.25rem, #f4c1b3 1.25rem 2.5rem); box-shadow: 0 .6rem 1.2rem rgba(136, 82, 82, .14); }
+.candle { position: absolute; z-index: 2; bottom: 5.15rem; width: .48rem; height: 2.1rem; border-radius: .25rem .25rem 0 0; background: repeating-linear-gradient(0deg, #a87578 0 .35rem, #f7d6a2 .35rem .7rem); }
+.candle::before { position: absolute; top: -.75rem; left: -.05rem; width: .58rem; height: .75rem; border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%; background: #f6b84d; box-shadow: 0 0 .7rem #ffc96d; content: ""; animation: candle-flame 1s ease-in-out infinite alternate; }
+.candle-one { left: 3.35rem; }
+.candle-two { left: 5.25rem; height: 2.45rem; }
+.candle-three { left: 7.15rem; }
+.birthday-message { min-width: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(.96rem, 2.2vw, 1.06rem); line-height: 1.65; text-wrap: pretty; }
+.birthday-message p { margin: 0 0 .58rem; }
+.birthday-message p:first-child { color: var(--rose-deep); font-size: 1.12em; font-weight: 700; }
+.birthday-card-footer { margin-top: .35rem; text-align: center; }
+.birthday-signoff { margin: .35rem 0 .9rem; color: var(--rose-deep); font-size: .88rem; font-weight: 800; }
+.birthday-celebrate { color: #fff; background: var(--rose-deep); box-shadow: none; }
+.birthday-celebrate:hover { background: #704952; }
+.confetti { position: fixed; z-index: 20; top: -1rem; width: .55rem; height: .85rem; border-radius: .15rem; pointer-events: none; animation: confetti-fall var(--fall-duration, 2.8s) linear forwards; }
+
+@keyframes birthday-twinkle { to { opacity: .35; transform: scale(.72) rotate(20deg); } }
+@keyframes candle-flame { to { transform: scale(.82) rotate(4deg); } }
+@keyframes confetti-fall {
+  to { transform: translate3d(var(--confetti-drift, 2rem), calc(100vh + 3rem), 0) rotate(var(--confetti-spin, 540deg)); }
+}
+
 @keyframes card-tap {
   0% { transform: scale(1); }
   45% { transform: scale(.985); }
@@ -199,10 +274,24 @@ h2 { font-size: clamp(1.55rem, 4vw, 2.3rem); }
   .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .customization-form { grid-template-columns: minmax(8rem, .7fr) minmax(15rem, 1.8fr) auto; align-items: end; }
   .customization-form .primary-button { height: fit-content; }
+  .birthday-card-body { grid-template-columns: 10.5rem minmax(0, 1fr); gap: 1.35rem; }
+  .birthday-cake { width: 10.5rem; transform: scale(.92); transform-origin: top center; margin-left: -.25rem; }
 }
 
 @media (max-width: 30rem) {
   .interaction-status { flex-basis: 100%; margin-left: 0; }
+  .birthday-countdown { gap: .35rem; }
+  .birthday-countdown div { min-width: 0; flex: 1; }
+  .birthday-dialog { width: calc(100% - 1rem); max-height: calc(100vh - 1rem); }
+  .birthday-card { max-height: calc(100vh - 1rem); border-radius: 1.35rem; padding: 1rem; }
+  .birthday-card h2 { margin-inline: 1.8rem; font-size: 1.7rem; }
+  .birthday-card-body { gap: .65rem; margin-top: .65rem; }
+  .birthday-cake { width: 8.25rem; height: 6.15rem; transform: scale(.75); transform-origin: top center; margin-bottom: -1.55rem; }
+  .birthday-message { font-size: .96rem; line-height: 1.58; }
+  .birthday-message p { margin-bottom: .48rem; }
+  .birthday-card-footer { margin-top: .15rem; }
+  .birthday-signoff { margin-bottom: .65rem; }
+  .birthday-celebrate { width: 100%; }
 }
 
 @media (max-width: 30rem) {

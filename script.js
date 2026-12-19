@@ -2,6 +2,7 @@
 const DASHBOARD_CONFIG = {
   title: "我們的小小世界",
   greeting: "一起收藏我們的時光、里程碑，還有下一個相聚的片刻。",
+  birthdayDate: "2026-12-20",
   dayStartsAt: 6,
   nightStartsAt: 18,
   cities: [
@@ -95,7 +96,13 @@ const DASHBOARD_CONFIG = {
     nicknameInput: $("[data-nickname-input]"),
     greetingInput: $("[data-greeting-input]"),
     settingsStatus: $("[data-settings-status]"),
-    themeToggle: $("[data-theme-toggle]")
+    themeToggle: $("[data-theme-toggle]"),
+    birthdayName: $("[data-birthday-name]"),
+    birthdayCountdown: Object.fromEntries(["days", "hours", "minutes", "seconds"].map((key) => [key, $(`[data-birthday-countdown="${key}"]`)])),
+    birthdayDialog: $("[data-birthday-dialog]"),
+    openBirthday: $("[data-open-birthday]"),
+    closeBirthday: $("[data-close-birthday]"),
+    celebrateBirthday: $("[data-celebrate-birthday]")
   };
 
   const readCustomization = () => {
@@ -116,6 +123,7 @@ const DASHBOARD_CONFIG = {
     const greeting = state.customization.greeting?.trim();
     setText(dom.title, nickname ? `${nickname}的小小世界` : DASHBOARD_CONFIG.title);
     setText(dom.greeting, greeting || DASHBOARD_CONFIG.greeting);
+    // setText(dom.birthdayName, nickname || "親愛的妳");
     document.documentElement.dataset.theme = state.customization.cozy ? "cozy" : "light";
     if (dom.themeToggle) dom.themeToggle.checked = state.customization.cozy === true;
   };
@@ -427,6 +435,53 @@ const DASHBOARD_CONFIG = {
     if (focused) dom.anniversary.focus({ preventScroll: true });
   }
 
+  function updateBirthdayCountdown(now) {
+    const target = new Date(`${DASHBOARD_CONFIG.birthdayDate}T00:00:00+08:00`);
+    const remaining = target.getTime() - now.getTime();
+    if (!Number.isFinite(remaining)) return;
+    if (remaining <= 0) {
+      setText(dom.birthdayCountdown.days, "0");
+      setText(dom.birthdayCountdown.hours, "0");
+      setText(dom.birthdayCountdown.minutes, "0");
+      setText(dom.birthdayCountdown.seconds, "0");
+      return;
+    }
+    const duration = durationParts(remaining);
+    setText(dom.birthdayCountdown.days, String(duration.days).padStart(2, "0"));
+    setText(dom.birthdayCountdown.hours, String(duration.hours).padStart(2, "0"));
+    setText(dom.birthdayCountdown.minutes, String(duration.minutes).padStart(2, "0"));
+    setText(dom.birthdayCountdown.seconds, String(duration.seconds).padStart(2, "0"));
+  }
+
+  function openBirthdayCard() {
+    if (!dom.birthdayDialog) return;
+    if (typeof dom.birthdayDialog.showModal === "function") dom.birthdayDialog.showModal();
+    else dom.birthdayDialog.setAttribute("open", "");
+  }
+
+  function closeBirthdayCard() {
+    if (!dom.birthdayDialog) return;
+    if (typeof dom.birthdayDialog.close === "function") dom.birthdayDialog.close();
+    else dom.birthdayDialog.removeAttribute("open");
+  }
+
+  function celebrateBirthday() {
+    const colors = ["#fff1c7", "#ffb7c5", "#dc9e90", "#b8d8cc", "#ffffff"];
+    for (let index = 0; index < 70; index += 1) {
+      const piece = document.createElement("span");
+      piece.className = "confetti";
+      piece.style.left = `${Math.random() * 100}vw`;
+      piece.style.background = colors[index % colors.length];
+      piece.style.setProperty("--confetti-drift", `${-120 + Math.random() * 240}px`);
+      piece.style.setProperty("--confetti-spin", `${360 + Math.random() * 720}deg`);
+      piece.style.setProperty("--fall-duration", `${2.2 + Math.random() * 2}s`);
+      piece.style.animationDelay = `${Math.random() * .35}s`;
+      document.body.appendChild(piece);
+      window.setTimeout(() => piece.remove(), 4800);
+    }
+    setText(dom.celebrateBirthday, "願望已送達 ♡");
+  }
+
   function update() {
     const now = new Date();
     dom.clocks.forEach((card, index) => {
@@ -434,6 +489,7 @@ const DASHBOARD_CONFIG = {
       if (state.weatherStatus === "ready") renderWeather(card, state.weather[index]);
     });
     renderAnniversary(now);
+    updateBirthdayCountdown(now);
   }
 
   state.customization = readCustomization();
@@ -448,6 +504,12 @@ const DASHBOARD_CONFIG = {
   dom.button.addEventListener("click", surprise);
   dom.customizationForm.addEventListener("submit", saveCustomization);
   dom.themeToggle.addEventListener("change", toggleTheme);
+  dom.openBirthday?.addEventListener("click", openBirthdayCard);
+  dom.closeBirthday?.addEventListener("click", closeBirthdayCard);
+  dom.celebrateBirthday?.addEventListener("click", celebrateBirthday);
+  dom.birthdayDialog?.addEventListener("click", (event) => {
+    if (event.target === dom.birthdayDialog) closeBirthdayCard();
+  });
   dom.focusControl?.addEventListener("click", toggleAnniversaryFocus);
   dom.weatherRefresh?.addEventListener("click", () => fetchWeather({ announce: true }));
   dom.jumpLinks.forEach((link) => {
